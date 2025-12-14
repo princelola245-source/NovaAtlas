@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaAtlas — Country Data Explorer</title>
+  <meta name="description" content="Explore countries by region, population, languages, and more. Powered by REST Countries API." />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="NovaAtlas">
+        <span class="brand-mark" aria-hidden="true">✨</span>
+        <div>
+          <h1 class="brand-title">NovaAtlas</h1>
+          <p class="brand-subtitle">Country Data Explorer</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#explore">Explore</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#credits">Credits</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h2>Scan the world, one country at a time.</h2>
+          <p>
+            Search, filter by region, sort results, and open a detailed view — built with accessible,
+            responsive UI and live data from the REST Countries API.
+          </p>
+          <div class="hero-badges" aria-label="Feature highlights">
+  <button class="badge badge-btn" type="button" data-focus="q">Search</button>
+  <button class="badge badge-btn" type="button" data-focus="region">Region filter</button>
+  <button class="badge badge-btn" type="button" data-focus="sort">Sorting</button>
+  <button class="badge badge-btn" type="button" data-demo="modal">Details modal</button>
+</div>
+        </div>
+        <div class="hero-panel" role="img" aria-label="Holographic Earth display">
+  <div class="grid-glow" aria-hidden="true"></div>
+
+  <!-- 🌍 Earth hologram -->
+  <img
+  src="assets/earth.png"
+  class="earth-holo"
+  alt="Holographic Earth globe"
+/>
+
+
+  <div class="scanline" aria-hidden="true"></div>
+</div>
+
+      </div> <!-- ✅ closes .container.hero-inner -->
+    </section> <!-- ✅ closes .hero -->
+
+    <section id="explore" class="explore">
+
+    <section id="explore" class="explore">
+      <div class="container">
+        <div class="controls" role="region" aria-label="Search and filters">
+          <div class="control">
+            <label for="q">Search country</label>
+            <input id="q" type="search" autocomplete="off" placeholder="e.g., Japan, Brazil, Nigeria" />
+          </div>
+
+          <div class="control">
+            <label for="region">Region</label>
+            <select id="region">
+              <option value="">All regions</option>
+              <option value="Africa">Africa</option>
+              <option value="Americas">Americas</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Antarctic">Antarctic</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="sort">Sort</label>
+            <select id="sort">
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="name-desc">Name (Z → A)</option>
+              <option value="pop-desc">Population (High → Low)</option>
+              <option value="pop-asc">Population (Low → High)</option>
+            </select>
+          </div>
+
+          <div class="control control-inline">
+            <span class="label">Population format</span>
+            <button id="toggleUnits" class="btn btn-ghost" type="button" aria-pressed="false">
+              Compact: Off
+            </button>
+          </div>
+
+          <div class="control control-inline">
+            <span class="label">Actions</span>
+            <button id="reset" class="btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="status" aria-live="polite" aria-atomic="true">
+          <div id="loading" class="status-row hidden">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading countries…</span>
+          </div>
+
+          <div id="error" class="status-row hidden" role="alert">
+            <span class="status-badge status-badge-danger">Error</span>
+            <span id="errorMsg">Something went wrong.</span>
+            <button id="retry" class="btn btn-ghost" type="button">Retry</button>
+          </div>
+
+          <div id="empty" class="status-row hidden">
+            <span class="status-badge">No results</span>
+            <span>Try changing your search or filters.</span>
+          </div>
+
+          <div id="count" class="status-row">
+            <span class="status-badge">Ready</span>
+            <span id="countText">—</span>
+          </div>
+        </div>
+
+        <section class="results" aria-label="Country results">
+          <div id="grid" class="grid" role="list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h3>About this app</h3>
+        <p>
+          NovaAtlas is a lightweight country explorer web app powered by the REST Countries API. It supports quick discovery through search, region filters, and sorting, with a clean sci-fi interface designed for readability and accessibility. The app includes keyboard-friendly controls, labelled inputs, and clear UX feedback such as loading, empty results, and error states to guide users during interaction.
+        </p>
+      </div>
+    </section>
+
+    <section id="credits" class="credits">
+      <div class="container">
+        <h3>Credits</h3>
+        <ul class="credits-list">
+          <li>Country data: REST Countries API.</li>
+          <li>Built and customized by <span class="credit-name">Prince Singh Lola and Aabirah Lone</span>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> NovaAtlas • Built by Prince Singh Lola and Aabirah Lone</p>
+      <p class="footer-links">
+        <a href="https://restcountries.com/" target="_blank" rel="noreferrer noopener">API</a>
+        <span aria-hidden="true">·</span>
+        <a href="#" id="backToTop">Back to top</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Details Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <h3 id="modalTitle">Country Details</h3>
+        <button id="closeModal" class="icon-btn" type="button" aria-label="Close details">
+          ✕
+        </button>
+      </div>
+
+      <div id="modalBody" class="modal-body">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-close="true">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
